@@ -124,7 +124,7 @@ class NPC_LSN_Settings {
 					</tr>
 					<tr>
 						<th scope="row"><label for="npc_lsn_color"><?php esc_html_e( 'Text colour', 'npc-low-stock-notice-for-woocommerce' ); ?></label></th>
-						<td><input id="npc_lsn_color" type="text" class="small-text" name="<?php echo esc_attr( $name ); ?>[color]" value="<?php echo esc_attr( $s['color'] ); ?>"></td>
+						<td><input id="npc_lsn_color" type="text" class="code" size="9" maxlength="7" name="<?php echo esc_attr( $name ); ?>[color]" value="<?php echo esc_attr( $s['color'] ); ?>"></td>
 					</tr>
 				</table>
 				<?php submit_button(); ?>

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       NPC Low Stock Notice for WooCommerce
  * Description:       Show "Only 3 left in stock" on the product page when stock runs low, with your own wording and threshold.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NPC_LSN_VERSION', '0.1.0' );
+define( 'NPC_LSN_VERSION', '0.1.1' );
 define( 'NPC_LSN_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once NPC_LSN_DIR . 'includes/class-npc-lsn-settings.php';

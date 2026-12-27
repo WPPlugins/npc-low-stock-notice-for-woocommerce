@@ -1,22 +1,23 @@
-=== NPC Low Stock Notice for WooCommerce ===
+=== NPC Low Stock Notice for WooCommerce – Show Only X Left in Stock ===
 Contributors: noamnpc
-Tags: woocommerce, low stock, stock, urgency, product page
+Tags: low stock, stock message, stock urgency, scarcity, inventory
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show "Only 3 left in stock" on the product page when stock runs low, with your own wording and threshold.
+Low stock message for WooCommerce: show "Only 3 left in stock" on the product page, from the real stock, with your own wording and level.
 
 == Description ==
 
-Customers decide faster when they can see that stock is running out. NPC shows one short message on the product page, only while the real stock is at or below the level you set.
+Show a low stock message on the WooCommerce product page. Customers decide faster when they can see that stock is running out, so this notice prints one short line, such as "Only 3 left in stock", only while the real stock is at or below the level you set.
 
 * **One level**: set the stock count at or below which the message shows.
 * **Your words**: edit the message; {qty} becomes the number left.
 * Shows only for products that manage stock and are in stock; the number is the real one.
+* Variable products: a variation that keeps its own stock gets its own number once it is chosen.
 * Works with high-performance order storage.
 * No external requests, no tracking, no account.
 
@@ -25,7 +26,7 @@ Customers decide faster when they can see that stock is running out. NPC shows o
 All of these must be true:
 
 1. The notice is switched on in WooCommerce > Low Stock Notice.
-2. The product has "Track stock quantity for this product" ticked, and a quantity.
+2. The product, or the chosen variation, tracks its stock and has a quantity.
 3. The product is in stock, and the quantity is at or below your level.
 
 With the level at 5, a product with 5 left shows the message, a product with 6 left does not, and a product with 0 left shows only WooCommerce's own "Out of stock".
@@ -80,7 +81,7 @@ On the single product page, below the price. A site can change the level per pro
 Check three things: the notice is on, the product tracks its stock (Product data > Inventory), and the quantity is at or below the level. If it still does not show and you use page caching, clear the cache.
 
 = Does it work with variable products? =
-It reads the stock kept on the product itself. If you track stock for the whole product, the message shows. If each size or colour has its own stock and the product itself does not track any, nothing is shown.
+Yes. If you track stock for the whole product, the message shows that number. If a size or colour keeps its own stock, the message appears under the options once that size or colour is chosen, with its own number.
 
 = Is the number ever made up? =
 No. It is the stock quantity WooCommerce has for the product at the moment the page is built. There is no timer and no random number.
@@ -98,6 +99,12 @@ Yes. Type it in the settings in any language and put {qty} where the number shou
 Nothing. The plugin saves one setting, and deleting the plugin removes it.
 
 == Changelog ==
+
+= 0.1.2 =
+* Variable products: the notice now works for variations that keep their own stock.
+* The shared number is no longer shown for a variation that has its own stock count.
+* Right-to-left stores: a message written in a left-to-right language now keeps its number and punctuation in order.
+* Tested with WordPress 7.2 and WooCommerce 11.4.
 
 = 0.1.1 =
 * The colour field on the settings page now shows the whole colour code.
